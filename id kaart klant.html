@@ -1,0 +1,49 @@
+<style>
+    body { background: #121212; color: #fff; font-family: sans-serif; padding: 20px; }
+    input { width: 100%; margin-bottom: 10px; padding: 10px; background: #222; border: 1px solid #444; color: #fff; }
+    button { width: 100%; padding: 15px; background: #222; border: 2px solid #fff; color: #fff; cursor: pointer; font-weight: bold; }
+</style>
+
+<h2>Overheid ID-Aanvraag</h2>
+<input type="text" id="naam" placeholder="Achternaam">
+<input type="text" id="voornaam" placeholder="Voornamen">
+<input type="date" id="geboorte">
+<input type="text" id="docNr" placeholder="Documentnummer">
+<button onclick="verstuurEnDownload()">GENEREER & DOWNLOAD ID</button>
+
+<!-- Een onzichtbaar canvas om de afbeelding te maken -->
+<canvas id="canvas" width="450" height="280" style="display:none;"></canvas>
+
+<script>
+    function verstuurEnDownload() {
+        const data = {
+            naam: document.getElementById('naam').value,
+            voornaam: document.getElementById('voornaam').value,
+            geboorte: document.getElementById('geboorte').value,
+            docNr: document.getElementById('docNr').value
+        };
+
+        // 1. Verstuur naar jouw viewer
+        localStorage.setItem('idData', JSON.stringify(data));
+
+        // 2. Teken de kaart voor de klant
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = "#1a1a1a"; // Zwarte achtergrond
+        ctx.fillRect(0, 0, 450, 280);
+        ctx.fillStyle = "#fff";
+        ctx.font = "20px Arial";
+        ctx.fillText("GOVERNMENT BLACK RP", 20, 40);
+        ctx.font = "16px Arial";
+        ctx.fillText("Naam: " + data.naam, 20, 80);
+        ctx.fillText("Voornaam: " + data.voornaam, 20, 110);
+        ctx.fillText("Geboorte: " + data.geboorte, 20, 140);
+        ctx.fillText("Doc Nr: " + data.docNr, 20, 170);
+
+        // 3. Download automatisch
+        const link = document.createElement('a');
+        link.download = 'Mijn_ID_Kaart.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+</script>
